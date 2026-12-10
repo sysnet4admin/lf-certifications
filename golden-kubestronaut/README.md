@@ -14,8 +14,19 @@
 golden-kubestronaut/
 └── cnpa/
     └── brilly-bohyun-exam/
-        └── exam-01.ko.md
+        ├── exam-01.en.md
+        ├── exam-01.ko.md
+        ├── exam-02.en.md
+        ├── exam-02.ko.md
+        ├── exam-03.en.md
+        └── exam-03.ko.md
 ```
+
+## 예제 시험
+
+- CNPA 예제 시험 01 (85문항) · [한국어](cnpa/brilly-bohyun-exam/exam-01.ko.md), [영어](cnpa/brilly-bohyun-exam/exam-01.en.md)
+- CNPA 예제 시험 02 (85문항) · [한국어](cnpa/brilly-bohyun-exam/exam-02.ko.md), [영어](cnpa/brilly-bohyun-exam/exam-02.en.md)
+- CNPA 예제 시험 03 (85문항) · [한국어](cnpa/brilly-bohyun-exam/exam-03.ko.md), [영어](cnpa/brilly-bohyun-exam/exam-03.en.md)
 
 ## 안내
 
@@ -30,6 +41,9 @@ Bohyun Choi ([@Brilly-Bohyun](https://github.com/Brilly-Bohyun)), who holds the 
 They accompany section 3 of the Inflearn course above.
 
 - Each certification has its own folder, with practice questions under `brilly-bohyun-exam/`.
+- CNPA practice exam 01 (85 questions) · [English](cnpa/brilly-bohyun-exam/exam-01.en.md), [Korean](cnpa/brilly-bohyun-exam/exam-01.ko.md).
+- CNPA practice exam 02 (85 questions) · [English](cnpa/brilly-bohyun-exam/exam-02.en.md), [Korean](cnpa/brilly-bohyun-exam/exam-02.ko.md).
+- CNPA practice exam 03 (85 questions) · [English](cnpa/brilly-bohyun-exam/exam-03.en.md), [Korean](cnpa/brilly-bohyun-exam/exam-03.ko.md).
 - These are original practice questions based on the exam domains, not actual exam questions.
 - Not official Linux Foundation or CNCF material.
 - Licensed under the repository [LICENSE](../LICENSE).
