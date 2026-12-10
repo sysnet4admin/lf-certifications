@@ -446,7 +446,7 @@ OpenGitOps calls for an agent to pull declared state automatically and continual
 
 </details>
 
-### 29. A working application version needs to remain identical across deployment environments. Which reference pins the container image contents?
+### 29. Staging and production run on the same target platform and must use identical container image contents. Which reference pins those contents?
 
 - A. The image repository and its content digest
 - B. The image repository and a mutable release tag
@@ -457,7 +457,7 @@ OpenGitOps calls for an agent to pull declared state automatically and continual
 
 **A**
 
-A digest identifies the selected image content. A tag can move to another image, so the same tag at two different times need not resolve to the same artifact.
+A digest identifies a fixed image manifest or index. If the digest identifies a multi-platform index, each platform selects its own image from that fixed index. A mutable tag can move to a different manifest or index.
 
 </details>
 

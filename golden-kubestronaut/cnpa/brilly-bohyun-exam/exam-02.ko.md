@@ -344,7 +344,7 @@ PersistentVolumeClaim을 통해 교체한 파드에서 영구 스토리지에 �
 ### 22. CI에서 풀 리퀘스트의 테스트가 성공했지만 기본 브랜치에 호환성을 깨뜨리는 변경이 들어오기 전에 실행됐다. 이 경쟁 조건을 줄이는 검사는 무엇인가?
 
 - A. 변경 후보를 빼고 병합 대상 브랜치만 다시 테스트한다
-- B. 병합한 결과를 미리 테스트한다
+- B. 최신 대상 브랜치에 병합한 결과를 미리 테스트한다
 - C. 이전 성공 검사가 계속 통과 상태이도록 요구한다
 - D. 이전 CI 실행의 아티팩트 보존 기간을 늘린다
 
@@ -352,7 +352,7 @@ PersistentVolumeClaim을 통해 교체한 파드에서 영구 스토리지에 �
 
 **B**
 
-병합할 조합을 테스트하면 다른 변경이 먼저 들어오며 생긴 비호환을 잡을 수 있다. 이전 브랜치 검사 결과는 당시의 통합 상태만 반영한다.
+병합 대기열 등의 방법으로 변경을 최신 대상 브랜치에 합친 결과를 검사한다. 실제 병합 전에 대상 브랜치가 다시 바뀌면 이전 검사 결과로는 최종 조합을 검증할 수 없다.
 
 </details>
 
@@ -498,13 +498,13 @@ Git 커밋은 의도를 기록한다. 에이전트가 실제 변경을 반영하
 - A. 가장 빠른 요청의 분산 트레이스
 - B. 복제본이 각각 보고하는 평균 지연 시간
 - C. 정상 복제본 수를 나타내는 게이지
-- D. 500ms 경계 버킷이 있는 요청 지연 시간 히스토그램
+- D. 500ms 경계가 있는 누적 요청 지연 시간 히스토그램
 
 <details><summary>정답과 설명</summary>
 
 **D**
 
-목표 경계 버킷에 든 요청 수를 합해 전체 관측 수로 나누면 충족 비율을 얻는다. 평균만 보면 오래 걸린 요청이 드러나지 않는다.
+같은 측정 구간에서 500ms 이하 누적 버킷의 요청 수 증가량을 복제본별로 합한다. 그 값을 전체 요청 수 증가량의 합으로 나누면 목표 충족 비율을 얻는다. 평균만 보면 오래 걸린 요청이 드러나지 않는다.
 
 </details>
 
@@ -966,14 +966,14 @@ CRD는 리소스 유형을 정의한다. 해당 유형으로 저장된 객체는
 
 - A. 개발자마다 원래 요청을 다시 제출하게 한다
 - B. 기존 리소스를 모두 별도의 수동 객체로 처리한다
-- C. 시작할 때 저장된 목표 상태와 관찰 상태를 읽는다
+- C. 저장된 목표 상태를 다시 읽고 현재 리소스를 관찰한다
 - D. 처리 상태를 모두 메모리에 두고 새 이벤트를 기다린다
 
 <details><summary>정답과 설명</summary>
 
 **C**
 
-저장된 상태를 바탕으로 조정하면 메모리의 작업이 사라져도 다시 처리할 수 있다. 최초 생성 이벤트에만 의존할 필요가 없다.
+재시작한 컨트롤러는 목표 상태를 다시 읽고 실제 리소스를 확인한다. 최초 이벤트와 메모리의 작업 기록이 사라져도 조정을 이어갈 수 있다.
 
 </details>
 
@@ -994,7 +994,7 @@ CRD는 리소스 유형을 정의한다. 해당 유형으로 저장된 객체는
 
 ### 65. 사용자가 커스텀 리소스에서 관리형 큐 크기를 변경한다. 표시된 Ready 조건이 최신 spec에 대한 것인지 어떻게 알 수 있게 해야 하는가?
 
-- A. 컨트롤러가 처리한 generation을 status에 기록한다
+- A. 평가에 사용한 generation을 Ready 조건의 observedGeneration에 기록한다
 - B. 어떤 구성을 처리했는지와 관계없이 Ready 상태를 유지한다
 - C. 원하는 크기를 실제 크기로 덮어쓴다
 - D. 갱신할 때마다 리소스 이름을 바꾼다
@@ -1003,7 +1003,7 @@ CRD는 리소스 유형을 정의한다. 해당 유형으로 저장된 객체는
 
 **A**
 
-컨트롤러가 관찰한 generation과 리소스의 generation을 비교하면 status가 최신 spec을 반영하는지 알 수 있다. 변경 처리 중에는 예전 Ready 조건이 남아 있을 수 있다.
+Ready 조건의 observedGeneration과 현재 metadata.generation을 비교한다. 관찰한 값이 더 작으면 이전 버전의 리소스를 기준으로 Ready를 평가했다는 뜻이다.
 
 </details>
 
@@ -1210,14 +1210,14 @@ CRD는 리소스 유형을 정의한다. 해당 유형으로 저장된 객체는
 
 - A. 큐 페이지의 메뉴 항목 수
 - B. 활성 큐의 전체 수
-- C. 요청 제출부터 큐 사용 가능까지의 시간
+- C. 요청을 시작한 시점부터 큐를 사용할 수 있을 때까지의 시간
 - D. 요청 양식 안에서만 발생한 클릭 수
 
 <details><summary>정답과 설명</summary>
 
 **C**
 
-요청부터 사용 가능까지의 시간에는 화면 사용뿐 아니라 프로비저닝과 승인 대기도 포함한다. 양식만 짧아져도 전체 대기 시간은 그대로일 수 있다.
+첫 요청 단계부터 큐를 사용할 수 있을 때까지 잰다. 양식을 작성한 시간과 승인이나 프로비저닝을 기다린 시간이 모두 포함된다.
 
 </details>
 
@@ -1324,6 +1324,8 @@ CRD는 리소스 유형을 정의한다. 해당 유형으로 저장된 객체는
 - **Kubernetes 플랫폼 기능** · [ResourceQuota](https://kubernetes.io/docs/concepts/policy/resource-quotas/), [Service](https://kubernetes.io/docs/concepts/services-networking/service/), [ConfigMap](https://kubernetes.io/docs/concepts/configuration/configmap/), [영구 볼륨](https://kubernetes.io/docs/concepts/storage/persistent-volumes/), [서비스 계정](https://kubernetes.io/docs/concepts/security/service-accounts/)
 - **커스텀 리소스 생애주기** · [가비지 컬렉션](https://kubernetes.io/docs/concepts/architecture/garbage-collection/), [CRD 버전 관리](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definition-versioning/)
 - **아티팩트 서명** · [Sigstore 서명 검증](https://docs.sigstore.dev/cosign/verifying/verify/)
+
+- **검토 참고 자료** · [GitHub 병합 대기열](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue), [Kubernetes 표준 조건 유형](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.36/#condition-v1-meta)
 
 ## 정답표
 

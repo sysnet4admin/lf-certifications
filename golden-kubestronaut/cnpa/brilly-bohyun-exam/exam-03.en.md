@@ -217,7 +217,7 @@ Lifecycle-based cleanup removes abandoned capacity. Retention or renewal can be 
 
 **B**
 
-Isolating release candidates prevents them from modifying common dependencies and changing each other's test conditions.
+Isolate the candidates and the dependencies they modify so one team's changes cannot alter another team's test conditions.
 
 </details>
 
@@ -446,7 +446,7 @@ Separating failed publication from valid build results lets the pipeline recover
 
 </details>
 
-### 29. An application is deployed from GitOps using a committed image digest. Who should normally update that digest after CI verifies a new image?
+### 29. GitOps deploys an application using a committed image digest. What should happen after CI verifies a new image?
 
 - A. Propose a change to the desired-state repository for review
 - B. Have developers pick a live Pod and edit it manually
@@ -508,9 +508,9 @@ Different retention probabilities bias the raw trace fraction. Request counters 
 
 </details>
 
-### 33. An organization wants services to send telemetry to a common pipeline that filters attributes and exports signals to several backends. What OpenTelemetry component fits?
+### 33. An organization wants one OpenTelemetry component to receive telemetry, filter attributes, and export signals to several backends. What component fits?
 
-- A. An OpenTelemetry Collector pipeline
+- A. An OpenTelemetry Collector
 - B. An image registry with write access from the services
 - C. A GitOps agent configured to reconcile manifest changes
 - D. A client-side SDK configured only to log spans locally
@@ -654,7 +654,7 @@ A deny-by-default policy also blocks required dependencies unless they are permi
 
 **B**
 
-Trusting an issuer verifies that it issued a valid credential. Checking the expected peer identity ensures the connection goes to the intended service.
+Certificate-chain validation establishes trust in the presented certificate. The client also checks that the certificate identifies the intended inventory service.
 
 </details>
 
@@ -866,7 +866,7 @@ The API server must recognize the custom type before accepting instances. Orderi
 
 **C**
 
-Successful synchronization confirms the system applied the desired objects. It does not by itself confirm that the application is healthy or serving traffic.
+A Synced status means the GitOps tool considers the live configuration aligned with the desired configuration. Workload health and Pod readiness indicate whether the application can serve traffic.
 
 </details>
 
@@ -1226,13 +1226,13 @@ Returning use among eligible teams reflects sustained value better than one-time
 - A. The minimum observed provisioning time
 - B. The maximum CPU allocated to the control plane
 - C. The number of new platform releases
-- D. A high-percentile completion time
+- D. The 95th percentile of completion time
 
 <details><summary>Answer and explanation</summary>
 
 **D**
 
-High percentiles or distributions show delay in the tail. The median can improve even when a sizeable minority receives worse service.
+The 95th percentile captures delays near the slow end of the completion-time distribution. The median can improve even when longer waits have become worse.
 
 </details>
 
@@ -1323,6 +1323,8 @@ The measures describe different outcomes. A higher frequency can coincide with m
 - **Infrastructure state and placement** · [Terraform import](https://developer.hashicorp.com/terraform/language/import), [State locking](https://developer.hashicorp.com/terraform/language/state/locking), [Server-Side Apply](https://kubernetes.io/docs/reference/using-api/server-side-apply/), [Topology spread constraints](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/), [Container resource management](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)
 - **Telemetry and release health** · [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/), [Sampling](https://opentelemetry.io/docs/concepts/sampling/), [Service-level objectives](https://sre.google/workbook/implementing-slos/), [Canarying releases](https://sre.google/workbook/canarying-releases/)
 - **Kubernetes security and API behavior** · [Encryption at rest](https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/), [Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/), [CRD schemas and defaults](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/)
+
+- **Review references** · [TLS service identity (RFC 9525)](https://www.rfc-editor.org/rfc/rfc9525.html#section-6), [Argo CD sync and health status](https://argo-cd.readthedocs.io/en/stable/core_concepts/)
 
 ## Answer key
 

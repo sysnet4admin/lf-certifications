@@ -344,7 +344,7 @@ Declaring and reusing a versioned toolchain aligns a key build input across deve
 ### 22. A CI system reports successful tests for a pull request, but those tests ran before a breaking change merged into the default branch. What check addresses this race?
 
 - A. Retest only the unchanged target branch
-- B. Test the proposed merge result
+- B. Test the proposed merge result against the current target branch
 - C. Require the old successful check to stay green
 - D. Increase artifact retention for prior CI runs
 
@@ -352,7 +352,7 @@ Declaring and reusing a versioned toolchain aligns a key build input across deve
 
 **B**
 
-Testing the proposed combination catches incompatibilities introduced by concurrent merges. A previous branch-only result covers an older integration state.
+Test the proposed change together with the latest target branch, for example using a merge queue. If the target changes before the merge, an earlier test result may no longer cover the final combination.
 
 </details>
 
@@ -498,13 +498,13 @@ The platform can build the consistent experience around existing implementations
 - A. A distributed trace of the fastest request
 - B. Mean latency reported separately by each replica
 - C. A gauge of the number of healthy replicas
-- D. A request latency histogram with a bucket at 500 ms
+- D. A cumulative request latency histogram with a bucket boundary at 500 ms
 
 <details><summary>Answer and explanation</summary>
 
 **D**
 
-Summing counts from the threshold bucket and dividing by total observations gives the share meeting the target. An average hides the tail.
+For the same time window, sum the increase in each replica’s cumulative bucket for requests at or below 500 ms. Divide by the summed increase in the total request count. An average hides the tail.
 
 </details>
 
@@ -602,7 +602,7 @@ Renewing and reloading certificates before expiry preserves secure communication
 
 - A. Give both callers the same service identity
 - B. Accept any caller certificate from the same trusted issuer
-- C. Allow the settlement identity to approve payouts
+- C. Allow only the settlement identity to approve payouts
 - D. Increase the TLS connection timeout for settlement traffic
 
 <details><summary>Answer and explanation</summary>
@@ -966,14 +966,14 @@ The CRD defines the type. Each stored object of that type represents one request
 
 - A. Require each developer to resubmit their original request
 - B. Treat every existing resource as an unrelated manual object
-- C. Read persisted desired and observed state on startup
+- C. Reload the persisted desired state and observe current resources
 - D. Keep all processing state in memory and wait for new events
 
 <details><summary>Answer and explanation</summary>
 
 **C**
 
-Reconciliation driven by persisted state can resume after lost in-memory work. The original create event is not the only source of truth.
+After restart, the controller reloads the desired state and checks what actually exists. It can resume reconciliation even if the original event and in-memory progress are gone.
 
 </details>
 
@@ -994,7 +994,7 @@ A pending condition preserves visibility. Backoff avoids amplifying a temporary 
 
 ### 65. Users resize a managed queue by changing its custom resource. How should the controller tell whether its Ready condition refers to the latest spec?
 
-- A. Report the generation observed by the controller in status
+- A. Set the Ready condition’s observedGeneration to the generation evaluated
 - B. Leave the Ready status independent of the processed revision
 - C. Replace the desired size with the current size
 - D. Change the resource name after every update
@@ -1003,7 +1003,7 @@ A pending condition preserves visibility. Backoff avoids amplifying a temporary 
 
 **A**
 
-Comparing an observed generation with the resource generation shows whether status reflects the latest spec. An old Ready condition can otherwise be misleading during an update.
+Compare the Ready condition’s observedGeneration with the current metadata.generation. A lower observed generation means Ready was evaluated against an earlier version of the resource.
 
 </details>
 
@@ -1210,14 +1210,14 @@ A link to the maintained procedure lets users confirm the version, constraints, 
 
 - A. Number of menu items on the queue page
 - B. Total number of active queues
-- C. Time from submission to a usable queue
+- C. Time from starting the request to a usable queue
 - D. Number of clicks inside the request form alone
 
 <details><summary>Answer and explanation</summary>
 
 **C**
 
-End-to-end time includes both the interface and provisioning or approval delays. A shorter form may not change total wait time.
+Measure from the first request step through fulfillment. This includes time spent on the form and time spent waiting for approval or provisioning.
 
 </details>
 
@@ -1324,6 +1324,8 @@ Quantitative outcomes and qualitative feedback answer different questions. Toget
 - **Kubernetes platform capabilities** · [ResourceQuota](https://kubernetes.io/docs/concepts/policy/resource-quotas/), [Services](https://kubernetes.io/docs/concepts/services-networking/service/), [ConfigMap](https://kubernetes.io/docs/concepts/configuration/configmap/), [Persistent volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/), [Service accounts](https://kubernetes.io/docs/concepts/security/service-accounts/)
 - **Custom resource lifecycle** · [Garbage collection](https://kubernetes.io/docs/concepts/architecture/garbage-collection/), [CRD versioning](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definition-versioning/)
 - **Artifact signatures** · [Sigstore verification](https://docs.sigstore.dev/cosign/verifying/verify/)
+
+- **Review references** · [GitHub merge queues](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue), [Kubernetes standard condition type](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.36/#condition-v1-meta)
 
 ## Answer key
 

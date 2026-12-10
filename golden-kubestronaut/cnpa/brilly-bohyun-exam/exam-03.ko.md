@@ -217,7 +217,7 @@ CNPA(Certified Cloud Native Platform Engineering Associate) 예제 시험 85문�
 
 **B**
 
-릴리스 후보를 격리하면 공통 의존성을 바꿔 다른 팀의 테스트 조건을 바꾸는 문제를 줄일 수 있다.
+릴리스 후보와 각 후보가 변경하는 의존 서비스를 격리하면 한 팀의 변경이 다른 팀의 테스트 조건에 영향을 주는 일을 막을 수 있다.
 
 </details>
 
@@ -508,9 +508,9 @@ CNPA(Certified Cloud Native Platform Engineering Associate) 예제 시험 85문�
 
 </details>
 
-### 33. 여러 서비스가 공통 파이프라인으로 텔레메트리를 보내고 파이프라인이 속성을 필터링해 여러 백엔드에 내보내야 한다. 어떤 OpenTelemetry 구성 요소가 적합한가?
+### 33. 여러 서비스의 텔레메트리를 한곳에서 받고, 속성을 필터링한 뒤 여러 백엔드로 내보내려 한다. 어떤 OpenTelemetry 구성 요소가 적합한가?
 
-- A. OpenTelemetry Collector 파이프라인
+- A. OpenTelemetry Collector
 - B. 서비스의 쓰기 권한이 있는 이미지 레지스트리
 - C. 매니페스트 변경을 조정하도록 설정한 GitOps 에이전트
 - D. 로컬에 스팬을 기록하도록만 구성한 클라이언트 SDK
@@ -654,7 +654,7 @@ Base64는 인코딩 방식이다. 저장 시 암호화는 저장된 형태를 �
 
 **B**
 
-발급자 신뢰를 검사하면 그 발급자가 유효한 자격 증명을 발급했는지 알 수 있다. 상대 신원까지 확인해야 의도한 서비스에 연결됐는지 판단할 수 있다.
+인증서 체인을 검증해 제시된 인증서를 신뢰할 수 있는지 확인한다. 클라이언트는 그 인증서가 요청 대상인 재고 서비스의 신원을 나타내는지도 확인한다.
 
 </details>
 
@@ -866,7 +866,7 @@ API 서버가 커스텀 유형을 인식한 뒤에야 객체를 만들 수 있�
 
 **C**
 
-동기화 성공은 선언한 객체를 적용했다는 의미다. 애플리케이션이 정상 상태이거나 트래픽을 처리하는지는 별도로 확인해야 한다.
+동기화 완료는 GitOps 도구가 실제 구성을 선언 구성과 일치한다고 판단한 상태다. 애플리케이션이 트래픽을 처리할 수 있는지는 워크로드 상태와 파드 준비 상태로 확인한다.
 
 </details>
 
@@ -1226,13 +1226,13 @@ UI에서 사용할 수 없는 동작을 숨길 수 있다. 요청을 어떤 경�
 - A. 관찰한 프로비저닝 시간의 최솟값
 - B. 제어 영역에 할당된 최대 CPU
 - C. 신규 플랫폼 릴리스 수
-- D. 상위 백분위 완료 시간
+- D. 완료 시간의 95번째 백분위수
 
 <details><summary>정답과 설명</summary>
 
 **D**
 
-상위 백분위나 분포를 보면 오래 걸린 요청의 지연이 드러난다. 일부 팀의 대기 시간이 늘어도 중앙값이 좋아질 수 있다.
+95번째 백분위수는 완료 시간이 오래 걸린 구간을 보여 준다. 오래 걸리는 요청의 대기 시간이 더 늘어도 중앙값은 좋아질 수 있다.
 
 </details>
 
@@ -1323,6 +1323,8 @@ UI에서 사용할 수 없는 동작을 숨길 수 있다. 요청을 어떤 경�
 - **인프라 상태와 배치** · [Terraform 가져오기](https://developer.hashicorp.com/terraform/language/import), [상태 잠금](https://developer.hashicorp.com/terraform/language/state/locking), [서버 측 적용](https://kubernetes.io/docs/reference/using-api/server-side-apply/), [토폴로지 분산 제약](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/), [컨테이너 자원 관리](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)
 - **텔레메트리와 릴리스 상태** · [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/), [샘플링](https://opentelemetry.io/docs/concepts/sampling/), [서비스 수준 목표](https://sre.google/workbook/implementing-slos/), [카나리 릴리스](https://sre.google/workbook/canarying-releases/)
 - **Kubernetes 보안과 API 동작** · [저장 시 암호화](https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/), [파드 보안 표준](https://kubernetes.io/docs/concepts/security/pod-security-standards/), [CRD 스키마와 기본값](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/)
+
+- **검토 참고 자료** · [TLS 서비스 신원 검증 (RFC 9525)](https://www.rfc-editor.org/rfc/rfc9525.html#section-6), [Argo CD 동기화 및 애플리케이션 상태](https://argo-cd.readthedocs.io/en/stable/core_concepts/)
 
 ## 정답표
 
