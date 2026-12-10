@@ -1217,7 +1217,7 @@ CRD 스키마에서 허용값을 정의하면 API 서버가 잘못된 값을 저
 
 **B**
 
-첫 배포까지 걸린 시간은 온보딩 결과를 직접 보여 준다. 같은 시작·종료 기준을 쓰고 비슷한 집단을 비교하면 템플릿 수나 방문 수만 세는 것보다 개선 여부를 더 잘 파악할 수 있다.
+첫 배포까지 걸린 시간은 온보딩 결과를 직접 보여 준다. 같은 시작과 종료 기준을 쓰고 비슷한 집단을 비교하면 템플릿 수나 방문 수만 세는 것보다 개선 여부를 더 잘 파악할 수 있다.
 
 </details>
 
@@ -1313,13 +1313,13 @@ CRD 스키마에서 허용값을 정의하면 API 서버가 잘못된 값을 저
 
 ## 참고 자료
 
-- **시험 범위와 형식** · [Linux Foundation CNPA 공식 페이지](https://training.linuxfoundation.org/certification/certified-cloud-native-platform-engineering-associate-cnpa/), [CNCF CNPA 커리큘럼](https://github.com/cncf/curriculum/blob/main/CNPA_Curriculum.pdf), [객관식 시험 안내](https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-mc)
-- **플랫폼의 목적, 기능 및 성숙도** · [CNCF Platforms White Paper](https://tag-app-delivery.cncf.io/whitepapers/platforms/), [CNCF Platform Engineering Maturity Model](https://tag-app-delivery.cncf.io/whitepapers/platform-eng-maturity-model/)
-- **관측성** · [OpenTelemetry 신호](https://opentelemetry.io/docs/concepts/signals/), [컨텍스트 전파](https://opentelemetry.io/docs/concepts/context-propagation/), [Kubernetes 이벤트](https://kubernetes.io/docs/reference/kubernetes-api/core/event-v1/)
-- **서비스 통신과 Kubernetes 보안** · [SPIFFE 개요](https://spiffe.io/docs/latest/spiffe-about/overview/), [Kubernetes RBAC](https://kubernetes.io/docs/concepts/security/rbac-good-practices/), [NetworkPolicy](https://kubernetes.io/docs/concepts/services-networking/network-policies/), [어드미션](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/), [Pod Security Admission](https://kubernetes.io/docs/concepts/security/pod-security-admission/), [API 감사](https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/)
-- **CI/CD, GitOps, 장애 대응** · [DORA 지속적 통합](https://dora.dev/capabilities/continuous-integration/), [DORA 지속적 전달](https://dora.dev/capabilities/continuous-delivery/), [이미지 태그와 다이제스트](https://kubernetes.io/docs/concepts/containers/images/), [SLSA Provenance](https://slsa.dev/spec/v1.2/provenance), [OpenGitOps 원칙](https://opengitops.dev/#principles), [Google SRE 장애 대응](https://sre.google/workbook/incident-response/)
-- **플랫폼 API와 프로비저닝** · [Kubernetes 컨트롤러](https://kubernetes.io/docs/concepts/architecture/controller/), [커스텀 리소스](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/), [오퍼레이터 패턴](https://kubernetes.io/docs/concepts/extend-kubernetes/operator/), [파이널라이저](https://kubernetes.io/docs/concepts/overview/working-with-objects/finalizers/), [Crossplane 복합 리소스](https://docs.crossplane.io/latest/composition/composite-resources/)
-- **개발자 경험과 성과 측정** · [Backstage 소프트웨어 카탈로그](https://backstage.io/docs/features/software-catalog/), [NIST AI 위험 관리 프레임워크의 측정 가이드](https://airc.nist.gov/airmf-resources/playbook/measure/), [DORA 플랫폼 엔지니어링](https://dora.dev/capabilities/platform-engineering/), [DORA 소프트웨어 전달 성과 지표](https://dora.dev/guides/dora-metrics/)
+- **시험 범위와 형식**, [Linux Foundation CNPA 공식 페이지](https://training.linuxfoundation.org/certification/certified-cloud-native-platform-engineering-associate-cnpa/), [CNCF CNPA 커리큘럼](https://github.com/cncf/curriculum/blob/main/CNPA_Curriculum.pdf), [객관식 시험 안내](https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-mc)
+- **플랫폼의 목적, 기능 및 성숙도**, [CNCF Platforms White Paper](https://tag-app-delivery.cncf.io/whitepapers/platforms/), [CNCF Platform Engineering Maturity Model](https://tag-app-delivery.cncf.io/whitepapers/platform-eng-maturity-model/)
+- **관측성**, [OpenTelemetry 신호](https://opentelemetry.io/docs/concepts/signals/), [컨텍스트 전파](https://opentelemetry.io/docs/concepts/context-propagation/), [Kubernetes 이벤트](https://kubernetes.io/docs/reference/kubernetes-api/core/event-v1/)
+- **서비스 통신과 Kubernetes 보안**, [SPIFFE 개요](https://spiffe.io/docs/latest/spiffe-about/overview/), [Kubernetes RBAC](https://kubernetes.io/docs/concepts/security/rbac-good-practices/), [NetworkPolicy](https://kubernetes.io/docs/concepts/services-networking/network-policies/), [어드미션](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/), [Pod Security Admission](https://kubernetes.io/docs/concepts/security/pod-security-admission/), [API 감사](https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/)
+- **CI/CD, GitOps, 장애 대응**, [DORA 지속적 통합](https://dora.dev/capabilities/continuous-integration/), [DORA 지속적 전달](https://dora.dev/capabilities/continuous-delivery/), [이미지 태그와 다이제스트](https://kubernetes.io/docs/concepts/containers/images/), [SLSA Provenance](https://slsa.dev/spec/v1.2/provenance), [OpenGitOps 원칙](https://opengitops.dev/#principles), [Google SRE 장애 대응](https://sre.google/workbook/incident-response/)
+- **플랫폼 API와 프로비저닝**, [Kubernetes 컨트롤러](https://kubernetes.io/docs/concepts/architecture/controller/), [커스텀 리소스](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/), [오퍼레이터 패턴](https://kubernetes.io/docs/concepts/extend-kubernetes/operator/), [파이널라이저](https://kubernetes.io/docs/concepts/overview/working-with-objects/finalizers/), [Crossplane 복합 리소스](https://docs.crossplane.io/latest/composition/composite-resources/)
+- **개발자 경험과 성과 측정**, [Backstage 소프트웨어 카탈로그](https://backstage.io/docs/features/software-catalog/), [NIST AI 위험 관리 프레임워크의 측정 가이드](https://airc.nist.gov/airmf-resources/playbook/measure/), [DORA 플랫폼 엔지니어링](https://dora.dev/capabilities/platform-engineering/), [DORA 소프트웨어 전달 성과 지표](https://dora.dev/guides/dora-metrics/)
 
 ## 정답표
 

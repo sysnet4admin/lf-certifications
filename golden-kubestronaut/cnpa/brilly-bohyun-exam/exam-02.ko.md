@@ -135,7 +135,7 @@ CNPA(Certified Cloud Native Platform Engineering Associate) 예제 시험 85문�
 
 - A. 전문 팀이 참여할 수 있는 생태계
 - B. 중앙 비용 추적
-- C. 자발적·임시 인력 배치
+- C. 자발적 또는 임시 인력 배치
 - D. 전담 팀
 
 <details><summary>정답과 설명</summary>
@@ -568,7 +568,7 @@ Git 커밋은 의도를 기록한다. 에이전트가 실제 변경을 반영하
 
 </details>
 
-### 37. 새 릴리스의 준비 상태 검사가 실패한다. 플랫폼의 스케줄링·마운트 문제와 애플리케이션 시작 오류를 구분하려면 무엇을 함께 확인해야 하는가?
+### 37. 새 릴리스의 준비 상태 검사가 실패한다. 플랫폼의 스케줄링이나 마운트 문제와 애플리케이션 시작 오류를 구분하려면 무엇을 함께 확인해야 하는가?
 
 - A. 파드 상태와 이벤트, 컨테이너 시작 로그
 - B. 성공한 요청의 서비스 수준 평균 지연 시간
@@ -586,7 +586,7 @@ Git 커밋은 의도를 기록한다. 에이전트가 실제 변경을 반영하
 ### 38. 서비스 간 TLS 인증서가 매주 특정 시간대에 만료된다. 반복되는 위험을 가장 직접적으로 해결할 플랫폼 기능은 무엇인가?
 
 - A. 전체 네트워크 트래픽 알림
-- B. 자동 발급·갱신과 만료 모니터링
+- B. 자동 발급과 갱신, 만료 모니터링
 - C. 서비스 DNS 이름의 연간 인벤토리
 - D. 애플리케이션 이미지에 포함한 공용 개인 키 하나
 
@@ -1236,7 +1236,7 @@ Ready 조건의 observedGeneration과 현재 metadata.generation을 비교한다
 
 </details>
 
-### 81. 한 팀이 월·수·금요일에 운영에 배포했다. 같은 코드가 테스트 환경에는 여러 번 나갔다. 그 주의 운영 배포 빈도는 얼마인가?
+### 81. 한 팀이 월요일, 수요일, 금요일에 운영에 배포했다. 같은 코드가 테스트 환경에는 여러 번 나갔다. 그 주의 운영 배포 빈도는 얼마인가?
 
 - A. 주간 3회
 - B. 운영과 테스트 환경의 배포 횟수 합
@@ -1313,19 +1313,19 @@ Ready 조건의 observedGeneration과 현재 metadata.generation을 비교한다
 
 ## 참고 자료
 
-- **시험 범위와 형식** · [Linux Foundation CNPA 공식 페이지](https://training.linuxfoundation.org/certification/certified-cloud-native-platform-engineering-associate-cnpa/), [CNCF CNPA 커리큘럼](https://github.com/cncf/curriculum/blob/main/CNPA_Curriculum.pdf), [객관식 시험 안내](https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-mc)
-- **플랫폼의 목적, 기능 및 성숙도** · [CNCF Platforms White Paper](https://tag-app-delivery.cncf.io/whitepapers/platforms/), [CNCF Platform Engineering Maturity Model](https://tag-app-delivery.cncf.io/whitepapers/platform-eng-maturity-model/)
-- **관측성** · [OpenTelemetry 신호](https://opentelemetry.io/docs/concepts/signals/), [컨텍스트 전파](https://opentelemetry.io/docs/concepts/context-propagation/), [Kubernetes 이벤트](https://kubernetes.io/docs/reference/kubernetes-api/core/event-v1/)
-- **서비스 통신과 Kubernetes 보안** · [SPIFFE 개요](https://spiffe.io/docs/latest/spiffe-about/overview/), [Kubernetes RBAC](https://kubernetes.io/docs/concepts/security/rbac-good-practices/), [NetworkPolicy](https://kubernetes.io/docs/concepts/services-networking/network-policies/), [어드미션](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/), [Pod Security Admission](https://kubernetes.io/docs/concepts/security/pod-security-admission/), [API 감사](https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/)
-- **CI/CD, GitOps, 장애 대응** · [DORA 지속적 통합](https://dora.dev/capabilities/continuous-integration/), [DORA 지속적 전달](https://dora.dev/capabilities/continuous-delivery/), [이미지 태그와 다이제스트](https://kubernetes.io/docs/concepts/containers/images/), [SLSA Provenance](https://slsa.dev/spec/v1.2/provenance), [OpenGitOps 원칙](https://opengitops.dev/#principles), [Google SRE 장애 대응](https://sre.google/workbook/incident-response/)
-- **플랫폼 API와 프로비저닝** · [Kubernetes 컨트롤러](https://kubernetes.io/docs/concepts/architecture/controller/), [커스텀 리소스](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/), [오퍼레이터 패턴](https://kubernetes.io/docs/concepts/extend-kubernetes/operator/), [파이널라이저](https://kubernetes.io/docs/concepts/overview/working-with-objects/finalizers/), [Crossplane 복합 리소스](https://docs.crossplane.io/latest/composition/composite-resources/)
-- **개발자 경험과 성과 측정** · [Backstage 소프트웨어 카탈로그](https://backstage.io/docs/features/software-catalog/), [NIST AI 위험 관리 프레임워크의 측정 가이드](https://airc.nist.gov/airmf-resources/playbook/measure/), [DORA 플랫폼 엔지니어링](https://dora.dev/capabilities/platform-engineering/), [DORA 소프트웨어 전달 성과 지표](https://dora.dev/guides/dora-metrics/)
-- **히스토그램과 메트릭 유형** · [히스토그램](https://prometheus.io/docs/practices/histograms/), [메트릭 유형](https://prometheus.io/docs/concepts/metric_types/)
-- **Kubernetes 플랫폼 기능** · [ResourceQuota](https://kubernetes.io/docs/concepts/policy/resource-quotas/), [Service](https://kubernetes.io/docs/concepts/services-networking/service/), [ConfigMap](https://kubernetes.io/docs/concepts/configuration/configmap/), [영구 볼륨](https://kubernetes.io/docs/concepts/storage/persistent-volumes/), [서비스 계정](https://kubernetes.io/docs/concepts/security/service-accounts/)
-- **커스텀 리소스 생애주기** · [가비지 컬렉션](https://kubernetes.io/docs/concepts/architecture/garbage-collection/), [CRD 버전 관리](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definition-versioning/)
-- **아티팩트 서명** · [Sigstore 서명 검증](https://docs.sigstore.dev/cosign/verifying/verify/)
+- **시험 범위와 형식**, [Linux Foundation CNPA 공식 페이지](https://training.linuxfoundation.org/certification/certified-cloud-native-platform-engineering-associate-cnpa/), [CNCF CNPA 커리큘럼](https://github.com/cncf/curriculum/blob/main/CNPA_Curriculum.pdf), [객관식 시험 안내](https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-mc)
+- **플랫폼의 목적, 기능 및 성숙도**, [CNCF Platforms White Paper](https://tag-app-delivery.cncf.io/whitepapers/platforms/), [CNCF Platform Engineering Maturity Model](https://tag-app-delivery.cncf.io/whitepapers/platform-eng-maturity-model/)
+- **관측성**, [OpenTelemetry 신호](https://opentelemetry.io/docs/concepts/signals/), [컨텍스트 전파](https://opentelemetry.io/docs/concepts/context-propagation/), [Kubernetes 이벤트](https://kubernetes.io/docs/reference/kubernetes-api/core/event-v1/)
+- **서비스 통신과 Kubernetes 보안**, [SPIFFE 개요](https://spiffe.io/docs/latest/spiffe-about/overview/), [Kubernetes RBAC](https://kubernetes.io/docs/concepts/security/rbac-good-practices/), [NetworkPolicy](https://kubernetes.io/docs/concepts/services-networking/network-policies/), [어드미션](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/), [Pod Security Admission](https://kubernetes.io/docs/concepts/security/pod-security-admission/), [API 감사](https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/)
+- **CI/CD, GitOps, 장애 대응**, [DORA 지속적 통합](https://dora.dev/capabilities/continuous-integration/), [DORA 지속적 전달](https://dora.dev/capabilities/continuous-delivery/), [이미지 태그와 다이제스트](https://kubernetes.io/docs/concepts/containers/images/), [SLSA Provenance](https://slsa.dev/spec/v1.2/provenance), [OpenGitOps 원칙](https://opengitops.dev/#principles), [Google SRE 장애 대응](https://sre.google/workbook/incident-response/)
+- **플랫폼 API와 프로비저닝**, [Kubernetes 컨트롤러](https://kubernetes.io/docs/concepts/architecture/controller/), [커스텀 리소스](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/), [오퍼레이터 패턴](https://kubernetes.io/docs/concepts/extend-kubernetes/operator/), [파이널라이저](https://kubernetes.io/docs/concepts/overview/working-with-objects/finalizers/), [Crossplane 복합 리소스](https://docs.crossplane.io/latest/composition/composite-resources/)
+- **개발자 경험과 성과 측정**, [Backstage 소프트웨어 카탈로그](https://backstage.io/docs/features/software-catalog/), [NIST AI 위험 관리 프레임워크의 측정 가이드](https://airc.nist.gov/airmf-resources/playbook/measure/), [DORA 플랫폼 엔지니어링](https://dora.dev/capabilities/platform-engineering/), [DORA 소프트웨어 전달 성과 지표](https://dora.dev/guides/dora-metrics/)
+- **히스토그램과 메트릭 유형**, [히스토그램](https://prometheus.io/docs/practices/histograms/), [메트릭 유형](https://prometheus.io/docs/concepts/metric_types/)
+- **Kubernetes 플랫폼 기능**, [ResourceQuota](https://kubernetes.io/docs/concepts/policy/resource-quotas/), [Service](https://kubernetes.io/docs/concepts/services-networking/service/), [ConfigMap](https://kubernetes.io/docs/concepts/configuration/configmap/), [영구 볼륨](https://kubernetes.io/docs/concepts/storage/persistent-volumes/), [서비스 계정](https://kubernetes.io/docs/concepts/security/service-accounts/)
+- **커스텀 리소스 생애주기**, [가비지 컬렉션](https://kubernetes.io/docs/concepts/architecture/garbage-collection/), [CRD 버전 관리](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definition-versioning/)
+- **아티팩트 서명**, [Sigstore 서명 검증](https://docs.sigstore.dev/cosign/verifying/verify/)
 
-- **검토 참고 자료** · [GitHub 병합 대기열](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue), [Kubernetes 표준 조건 유형](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.36/#condition-v1-meta)
+- **검토 참고 자료**, [GitHub 병합 대기열](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue), [Kubernetes 표준 조건 유형](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.36/#condition-v1-meta)
 
 ## 정답표
 
