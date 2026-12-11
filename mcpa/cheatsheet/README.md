@@ -1,6 +1,6 @@
 # MCPA 용어 치트시트 (MCPA Cheat Sheet)
 
-[English](#english)
+[English](#english), [日本語](#日本語)
 
 MCPA(Model Context Protocol Associate) 시험 범위의 주요 용어를 A4 한 장에 정리했습니다.
 출력할 때는 A3나 A2로 확대하면 글씨가 커서 읽기 편합니다.
@@ -11,6 +11,9 @@ Deprecated 항목에 표시를 달았습니다.
 |---|---|
 | 한국어 | [mcpa-cheatsheet-ko.pdf](mcpa-cheatsheet-ko.pdf) |
 | English | [mcpa-cheatsheet-en.pdf](mcpa-cheatsheet-en.pdf) |
+| 日本語 | [mcpa-cheatsheet-ja.pdf](mcpa-cheatsheet-ja.pdf) |
+
+일본어판은 Open Source Summit Japan 2026 발표에 맞춰 만들었습니다.
 
 ![MCPA 용어 치트시트 한국어판](preview-ko.png)
 
@@ -33,7 +36,7 @@ The main terms in the MCPA (Model Context Protocol Associate) exam scope on one 
 scale it up to A3 or A2 so the text is easier to read. It is based on
 the MCP 2026-07-28 spec, and tags items that were added, changed, removed or deprecated in this revision.
 
-- PDF: [mcpa-cheatsheet-en.pdf](mcpa-cheatsheet-en.pdf) (Korean: [mcpa-cheatsheet-ko.pdf](mcpa-cheatsheet-ko.pdf))
+- PDF: [mcpa-cheatsheet-en.pdf](mcpa-cheatsheet-en.pdf) (Korean: [mcpa-cheatsheet-ko.pdf](mcpa-cheatsheet-ko.pdf), Japanese: [mcpa-cheatsheet-ja.pdf](mcpa-cheatsheet-ja.pdf))
 - Certification discount codes: https://promo.kuberneteslab.dev/en/
 
 ![MCPA Cheat Sheet, English edition](preview-en.png)
@@ -41,3 +44,13 @@ the MCP 2026-07-28 spec, and tags items that were added, changed, removed or dep
 These are personal notes on the main concepts in the MCPA exam scope. They are not guaranteed to match
 the exam, and they are not an official Linux Foundation or AAIF resource. If you find a mistake, please
 open an issue.
+
+## 日本語
+
+MCPA(Model Context Protocol Associate)試験範囲の主な用語を A4 1 枚にまとめました。Open Source Summit Japan 2026 に合わせて作成した日本語版です。
+
+- PDF: [mcpa-cheatsheet-ja.pdf](mcpa-cheatsheet-ja.pdf)
+
+![MCPA 用語チートシート 日本語版](preview-ja.png)
+
+MCPA 試験範囲の主な概念を個人的にまとめた資料です。出題内容を保証するものではありません。Linux Foundation および AAIF の公式資料ではありません。
