@@ -22,6 +22,7 @@ golden-kubestronaut/
 │       ├── exam-03.en.md
 │       └── exam-03.ko.md
 └── cnpe/
+    ├── cnpe-guide-ko.pdf
     └── brilly-bohyun-exam/
         ├── exam-01.en.md
         ├── exam-01.ko.md
@@ -45,6 +46,7 @@ golden-kubestronaut/
 
 ## CNPE 자료
 
+- [CNPE 시험 안내 (슬라이드 PDF)](cnpe/cnpe-guide-ko.pdf)
 - CNPE 예제 시험 01 (실습 과제 15개), [한국어](cnpe/brilly-bohyun-exam/exam-01.ko.md), [영어](cnpe/brilly-bohyun-exam/exam-01.en.md)
 - CNPE 예제 시험 02 (실습 과제 15개), [한국어](cnpe/brilly-bohyun-exam/exam-02.ko.md), [영어](cnpe/brilly-bohyun-exam/exam-02.en.md)
 - CNPE 예제 시험 03 (실습 과제 15개), [한국어](cnpe/brilly-bohyun-exam/exam-03.ko.md), [영어](cnpe/brilly-bohyun-exam/exam-03.en.md)
@@ -67,6 +69,7 @@ They accompany section 3 of the Inflearn course above.
 - CNPA practice exam 02 (85 questions), [English](cnpa/brilly-bohyun-exam/exam-02.en.md), [Korean](cnpa/brilly-bohyun-exam/exam-02.ko.md).
 - CNPA practice exam 03 (85 questions), [English](cnpa/brilly-bohyun-exam/exam-03.en.md), [Korean](cnpa/brilly-bohyun-exam/exam-03.ko.md).
 - The AI that helped write the questions retook all 255 with the answer key and explanations hidden and the choices shuffled. All answers matched the keys. Comparing the explanations in both languages with official documentation led to revisions in 14 questions.
+- [CNPE exam guide slides (Korean PDF)](cnpe/cnpe-guide-ko.pdf).
 - CNPE practice exam 01 (15 hands-on tasks), [English](cnpe/brilly-bohyun-exam/exam-01.en.md), [Korean](cnpe/brilly-bohyun-exam/exam-01.ko.md).
 - CNPE practice exam 02 (15 hands-on tasks), [English](cnpe/brilly-bohyun-exam/exam-02.en.md), [Korean](cnpe/brilly-bohyun-exam/exam-02.ko.md).
 - CNPE practice exam 03 (15 hands-on tasks), [English](cnpe/brilly-bohyun-exam/exam-03.en.md), [Korean](cnpe/brilly-bohyun-exam/exam-03.ko.md).
