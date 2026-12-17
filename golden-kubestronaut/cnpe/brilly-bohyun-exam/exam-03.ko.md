@@ -2,13 +2,13 @@
 
 [English](exam-03.en.md)
 
-> 공개 시험 범위를 바탕으로 AI를 활용해 만든 비공식 연습 문제다. 저장소의 [LICENSE](../../../LICENSE)를 따른다.
+> 공개 시험 범위를 바탕으로 이 예제 시험을 위해 새로 작성한 비공식 연습 문제다. 작성에 AI를 활용했으며 저장소의 [LICENSE](../../../LICENSE)를 따른다.
 
 CNPE(Certified Cloud Native Platform Engineer) 실습 과제 15개다. 120분 동안 풀고 각 과제의 **확인 기준**을 충족하면 표시된 점수를 부여한다.
 
 문제에 나온 기존 리소스와 네임스페이스는 준비되어 있다고 가정한다. 기본 작업 네임스페이스는 `exam`이며 Kubernetes v1.36에 Tekton Pipelines, Kyverno, Prometheus, Jaeger가 설치되어 있다.
 
-[Linux Foundation 시험 범위](https://training.linuxfoundation.org/certification/certified-cloud-native-platform-engineer-cnpe/) · [공식 시험 안내](https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-cnpe)
+[Linux Foundation 시험 범위](https://training.linuxfoundation.org/certification/certified-cloud-native-platform-engineer-cnpe/), [공식 시험 안내](https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-cnpe)
 
 | 도메인 | 공식 비중 | 과제 | 배점 |
 |---|---:|---:|---:|
@@ -391,7 +391,7 @@ kubectl get cm preview-review-17 -o jsonpath='{.data.owner}{"\n"}'
 
 <details><summary>풀이 예시</summary>
 
-Collector는 OTLP/HTTP로 받아 OTLP/gRPC로 내보낸다. Jaeger Query API v3에서 trace를 조회하고 실패 상태의 span만 골라낸다. [Collector 구성](https://opentelemetry.io/docs/collector/configuration/) · [Jaeger Query API](https://www.jaegertracing.io/docs/2.dev/architecture/apis/)
+Collector는 OTLP/HTTP로 받아 OTLP/gRPC로 내보낸다. Jaeger Query API v3에서 trace를 조회하고 실패 상태의 span만 골라낸다. [Collector 구성](https://opentelemetry.io/docs/collector/configuration/), [Jaeger Query API](https://www.jaegertracing.io/docs/2.dev/architecture/apis/)
 
 ```bash
 kubectl apply -f - <<'YAML'

@@ -2,13 +2,13 @@
 
 [한국어](exam-03.ko.md)
 
-> These are original, AI-assisted exercises based on the public exam scope. This practice exam is unofficial and follows the repository [LICENSE](../../../LICENSE).
+> These original, AI-assisted exercises were written for this unofficial practice exam using the public exam scope. This material follows the repository [LICENSE](../../../LICENSE).
 
 This Certified Cloud Native Platform Engineer (CNPE) practice exam has 15 hands-on tasks. Allow 120 minutes and award the listed points when each task meets its **verification criteria**.
 
 Assume the existing resources and namespaces named in each task are available. The working namespace is `exam` unless stated otherwise. Tekton Pipelines, Kyverno, Prometheus, and Jaeger are installed on Kubernetes v1.36.
 
-[Linux Foundation exam domains](https://training.linuxfoundation.org/certification/certified-cloud-native-platform-engineer-cnpe/) · [Official exam instructions](https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-cnpe)
+[Linux Foundation exam domains](https://training.linuxfoundation.org/certification/certified-cloud-native-platform-engineer-cnpe/), [Official exam instructions](https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-cnpe)
 
 | Domain | Official weight | Tasks | Points |
 |---|---:|---:|---:|
@@ -391,7 +391,7 @@ Jaeger is already available in `cnpe-system`. Its Service `jaeger-otlp:4317` acc
 
 <details><summary>Sample solution</summary>
 
-The Collector receives OTLP/HTTP and exports OTLP/gRPC. Retrieve the trace from Jaeger Query API v3 and select the span with error status. [Collector configuration](https://opentelemetry.io/docs/collector/configuration/) · [Jaeger Query API](https://www.jaegertracing.io/docs/2.dev/architecture/apis/)
+The Collector receives OTLP/HTTP and exports OTLP/gRPC. Retrieve the trace from Jaeger Query API v3 and select the span with error status. [Collector configuration](https://opentelemetry.io/docs/collector/configuration/), [Jaeger Query API](https://www.jaegertracing.io/docs/2.dev/architecture/apis/)
 
 ```bash
 kubectl apply -f - <<'YAML'

@@ -2,13 +2,13 @@
 
 [English](exam-02.en.md)
 
-> 공개 시험 범위를 바탕으로 AI를 활용해 만든 비공식 연습 문제다. 저장소의 [LICENSE](../../../LICENSE)를 따른다.
+> 공개 시험 범위를 바탕으로 이 예제 시험을 위해 새로 작성한 비공식 연습 문제다. 작성에 AI를 활용했으며 저장소의 [LICENSE](../../../LICENSE)를 따른다.
 
 CNPE(Certified Cloud Native Platform Engineer) 실습 과제 15개다. 120분 동안 풀고 각 과제의 **확인 기준**을 충족하면 표시된 점수를 부여한다.
 
 문제에 나온 기존 리소스와 네임스페이스는 준비되어 있다고 가정한다. 기본 작업 네임스페이스는 `exam`이며 Flux, Argo Rollouts, Crossplane v2, OpenCost, Prometheus가 설치되어 있다.
 
-[Linux Foundation 시험 범위](https://training.linuxfoundation.org/certification/certified-cloud-native-platform-engineer-cnpe/) · [공식 시험 안내](https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-cnpe)
+[Linux Foundation 시험 범위](https://training.linuxfoundation.org/certification/certified-cloud-native-platform-engineer-cnpe/), [공식 시험 안내](https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-cnpe)
 
 | 도메인 | 공식 비중 | 과제 | 배점 |
 |---|---:|---:|---:|
@@ -254,7 +254,7 @@ YAML
 
 7번 Workspace를 위한 Composition `workspace-settings`를 만든다. 설치된 `function-patch-and-transform`을 사용해 XR과 같은 네임스페이스에 이름이 `<XR 이름>-settings`인 ConfigMap을 생성한다. ConfigMap의 `data.tier`는 `spec.tier` 값을 따른다.
 
-**확인 기준** Pipeline에 해당 Function이 등록되어 있고, 9번 요청을 만들었을 때 이름·네임스페이스·tier가 요구사항과 일치한다.
+**확인 기준** Pipeline에 해당 Function이 등록되어 있고, 9번 요청을 만들었을 때 이름, 네임스페이스, tier가 요구사항과 일치한다.
 
 <details><summary>풀이 예시</summary>
 
@@ -298,7 +298,7 @@ kubectl get composition workspace-settings
 
 ### 9. 테넌트의 Workspace 요청과 갱신 (6점)
 
-7~8번을 사용한다. `tenant`의 ServiceAccount `workspace-client`에 해당 네임스페이스 Workspace의 생성·조회·패치 권한을 부여한다. 이 계정으로 `analytics` Workspace를 tier `dev`로 요청한다. 구성된 리소스를 확인한 뒤 요청 tier를 `prod`로 바꾼다.
+7~8번을 사용한다. `tenant`의 ServiceAccount `workspace-client`에 해당 네임스페이스 Workspace의 생성, 조회 및 패치 권한을 부여한다. 이 계정으로 `analytics` Workspace를 tier `dev`로 요청한다. 구성된 리소스를 확인한 뒤 요청 tier를 `prod`로 바꾼다.
 
 **확인 기준** `analytics`가 Ready이고 `tenant/analytics-settings`의 `data.tier` 값이 `dev`에서 `prod`로 바뀐다. 서비스 계정은 ConfigMap 수정 권한이 없다.
 
@@ -410,7 +410,7 @@ curl -fsS http://127.0.0.1:9090/api/v1/alerts
 
 ### 13. 예약 실패와 잘못된 서비스 주소 복구 (7점)
 
-`exam`의 Deployment `report-indexer`는 Pending이며 스케줄러 이벤트에 `Insufficient memory`가 나타난다. 현재 요청량은 CPU `100m`·메모리 `64Gi`다. CPU 요청량을 유지하면서 메모리 요청량을 `192Mi`로 조정한다. 같은 네임스페이스의 `reconcile-worker`는 시작 시 `REPORTS_URL`에 HTTP 요청을 보내며, 로그에 `report-cache.batch.svc.cluster.local` 이름 조회 실패가 보인다. 이 변수는 Secret `reporting-connection`의 같은 이름 키에서 온다. 정상 백엔드는 네임스페이스 `data-services`의 Service `reports-api`이며 포트 80의 `/`에 응답한다. Secret의 나머지 키와 Deployment의 환경 변수 참조를 유지하면서 연결을 복구한다.
+`exam`의 Deployment `report-indexer`는 Pending이며 스케줄러 이벤트에 `Insufficient memory`가 나타난다. 현재 요청량은 CPU `100m`, 메모리 `64Gi`다. CPU 요청량을 유지하면서 메모리 요청량을 `192Mi`로 조정한다. 같은 네임스페이스의 `reconcile-worker`는 시작 시 `REPORTS_URL`에 HTTP 요청을 보내며, 로그에 `report-cache.batch.svc.cluster.local` 이름 조회 실패가 보인다. 이 변수는 Secret `reporting-connection`의 같은 이름 키에서 온다. 정상 백엔드는 네임스페이스 `data-services`의 Service `reports-api`이며 포트 80의 `/`에 응답한다. Secret의 나머지 키와 Deployment의 환경 변수 참조를 유지하면서 연결을 복구한다.
 
 **확인 기준** 두 Deployment가 Available이고 새 worker 로그에 `reports endpoint reachable`이 있다. Secret의 URL은 새 Service를 가리키고 기존 다른 키가 유지된다.
 
@@ -442,7 +442,7 @@ kubectl -n exam logs "$worker_pod"
 
 `policy-lab`에 Kubernetes Pod Security Admission의 Restricted 프로필을 강제한다. 버전은 `v1.36`에 고정한다. 기본 BusyBox Pod가 거부되고 Restricted 조건을 갖춘 동일 이미지의 Pod가 서버 측 dry-run을 통과하는지 확인한다.
 
-**확인 기준** 네임스페이스에 enforce 레이블 두 개가 정확히 있고 비준수·준수 요청 결과가 각각 거부·허용이다.
+**확인 기준** 네임스페이스에 enforce 레이블 두 개가 정확히 설정되어 있다. 비준수 요청은 거부되고 준수 요청은 허용된다.
 
 <details><summary>풀이 예시</summary>
 

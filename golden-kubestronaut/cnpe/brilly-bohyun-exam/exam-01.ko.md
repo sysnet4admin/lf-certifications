@@ -2,13 +2,13 @@
 
 [English](exam-01.en.md)
 
-> 공개 시험 범위를 바탕으로 AI를 활용해 만든 비공식 연습 문제다. 저장소의 [LICENSE](../../../LICENSE)를 따른다.
+> 공개 시험 범위를 바탕으로 이 예제 시험을 위해 새로 작성한 비공식 연습 문제다. 작성에 AI를 활용했으며 저장소의 [LICENSE](../../../LICENSE)를 따른다.
 
 CNPE(Certified Cloud Native Platform Engineer) 실습 과제 15개다. 120분 동안 풀고 각 과제의 **확인 기준**을 충족하면 표시된 점수를 부여한다.
 
 문제에 나온 기존 리소스와 네임스페이스는 준비되어 있다고 가정한다. 기본 작업 네임스페이스는 `exam`이며 Argo CD, Argo Rollouts, Argo Workflows, Prometheus가 설치되어 있다.
 
-[Linux Foundation 시험 범위](https://training.linuxfoundation.org/certification/certified-cloud-native-platform-engineer-cnpe/) · [공식 시험 안내](https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-cnpe)
+[Linux Foundation 시험 범위](https://training.linuxfoundation.org/certification/certified-cloud-native-platform-engineer-cnpe/), [공식 시험 안내](https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-cnpe)
 
 | 도메인 | 공식 비중 | 과제 | 배점 |
 |---|---:|---:|---:|
@@ -23,7 +23,7 @@ CNPE(Certified Cloud Native Platform Engineer) 실습 과제 15개다. 120분 �
 
 ### 1. 테넌트 기본 리소스와 상한 (7점)
 
-`tenant`에 컨테이너별 기본 요청량 CPU `100m`·메모리 `64Mi`, 기본 제한 CPU `500m`·메모리 `256Mi`를 설정한다. 전체 요청량은 CPU `1`·메모리 `512Mi`, Pod 수는 6개로 제한한다. 두 리소스 이름은 `tenant-defaults`, `tenant-budget`이다.
+`tenant`에 컨테이너별 기본 요청량(CPU `100m`, 메모리 `64Mi`)과 기본 제한(CPU `500m`, 메모리 `256Mi`)을 설정한다. 전체 요청량은 CPU `1`과 메모리 `512Mi`로 제한하고, Pod는 최대 6개를 허용한다. 두 리소스 이름은 `tenant-defaults`, `tenant-budget`이다.
 
 **확인 기준** 리소스 명세에 네 기본값과 세 상한이 있고, 리소스 설정이 없는 Pod를 서버 측 dry-run으로 생성하면 기본값이 채워진다.
 
@@ -62,7 +62,7 @@ kubectl -n tenant run defaults-check --image=busybox:1.37 --dry-run=server -o ya
 
 ### 2. 재시작 후에도 유지되는 작업 데이터 (8점)
 
-Deployment `notebook`의 `nginx` 컨테이너에 기본 StorageClass의 `1Gi`·`ReadWriteOnce` PVC `notebook-data`를 `/data`에 마운트한다. 파일 `/data/proof`에 `cnpe`를 기록하고 Deployment를 재시작한다.
+Deployment `notebook`의 `nginx` 컨테이너에 기본 StorageClass를 사용하는 `1Gi` 크기의 `ReadWriteOnce` PVC `notebook-data`를 `/data`에 마운트한다. 파일 `/data/proof`에 `cnpe`를 기록하고 Deployment를 재시작한다.
 
 **확인 기준** PVC가 `Bound`이고 롤아웃 후 새 Pod에서 `/data/proof`를 읽으면 `cnpe`가 출력된다.
 
@@ -161,7 +161,7 @@ kubectl -n argocd get appproject stage-delivery -o yaml
 
 </details>
 
-### 5. 수동 승인을 거치는 블루·그린 배포 (6점)
+### 5. 수동 승인을 거치는 블루/그린 배포 (6점)
 
 Service `preview-active`와 `preview-candidate`가 이미 있고 둘 다 `app: preview`를 선택한다. 두 Service를 사용하는 Rollout `preview`를 만든다. `app: preview`, `nginx:1.28-alpine`, 복제본 2개로 첫 버전을 배포하고, 이후 Pod 템플릿에 `release: candidate` 어노테이션을 추가해 새 리비전을 만든다. 새 리비전을 승인 대기 상태로 둔다.
 
@@ -299,7 +299,7 @@ YAML
 
 7번 API를 사용한다. `tenant`의 ServiceAccount `queue-portal`에 해당 네임스페이스에서 QueueRequest의 생성과 단건 조회 권한을 준다. 이 계정으로 `invoice-queue`를 생성한다. 팀은 `finance`, plan은 `standard`다.
 
-**확인 기준** 요청 객체가 생성되어 있고 서비스 계정은 `tenant`에서 생성·조회할 수 있다. 요청 삭제와 `exam`에서의 요청 생성은 거부된다.
+**확인 기준** 요청 객체가 생성되어 있고 서비스 계정은 `tenant`에서 생성과 조회가 가능하다. 요청 삭제와 `exam`에서의 요청 생성은 거부된다.
 
 <details><summary>풀이 예시</summary>
 
@@ -366,11 +366,11 @@ kubectl logs job/usage-report-check
 
 플랫폼 팀이 팀별 문서 미리보기를 제공한다. `exam`에 Argo WorkflowTemplate `publish-docs-preview`를 작성한다. 실행 시 `space`와 `replicas`를 받아 `docs-<space>` Deployment를 생성한다. 이미지 `nginx:1.28-alpine`을 사용하고 Deployment 셀렉터와 Pod 레이블에 같은 `app: docs-<space>`를 지정한다. 이 템플릿을 Workflow `publish-handbook`에서 `space=handbook`, `replicas=2`로 실행한다. Workflow 실행 계정 `docs-publisher`는 Deployment 생성 권한과 Argo 실행 결과 기록에 필요한 권한만 가져야 한다.
 
-**확인 기준** Workflow가 `Succeeded`이고 `docs-handbook` Deployment의 복제본 2개가 Ready다. Deployment 이름과 Pod 레이블이 `space` 입력에서 결정되고, 실행 계정의 Deployment 수정·삭제는 거부된다.
+**확인 기준** Workflow가 `Succeeded`이고 `docs-handbook` Deployment의 복제본 2개가 Ready다. Deployment 이름과 Pod 레이블이 `space` 입력에서 결정되고, 실행 계정의 Deployment 수정과 삭제는 거부된다.
 
 <details><summary>풀이 예시</summary>
 
-리소스 템플릿의 `manifest`는 매개변수를 대입한 뒤 Kubernetes 매니페스트로 해석된다. 복제본 수를 따옴표 없이 대입하면 정수 필드로 전달된다. [Argo 리소스 템플릿](https://argo-workflows.readthedocs.io/en/latest/walk-through/kubernetes-resources/) · [Workflow RBAC](https://argo-workflows.readthedocs.io/en/latest/workflow-rbac/)
+리소스 템플릿의 `manifest`는 매개변수를 대입한 뒤 Kubernetes 매니페스트로 해석된다. 복제본 수를 따옴표 없이 대입하면 정수 필드로 전달된다. [Argo 리소스 템플릿](https://argo-workflows.readthedocs.io/en/latest/walk-through/kubernetes-resources/), [Workflow RBAC](https://argo-workflows.readthedocs.io/en/latest/workflow-rbac/)
 
 ```bash
 kubectl apply -f - <<'YAML'
@@ -541,7 +541,7 @@ kubectl auth can-i get secrets --as="$actor"
 
 ### 15. ConfigMap 소유자 레이블 강제 (8점)
 
-ValidatingAdmissionPolicy와 Binding `require-config-owner`를 만든다. `cnpe-policy=enabled`인 네임스페이스에서 ConfigMap 생성·수정 시 빈 값이 아닌 `owner` 레이블을 요구하고 위반 요청은 거부한다. `policy-lab`에는 이 네임스페이스 레이블이 있고 `exam`에는 없다.
+ValidatingAdmissionPolicy와 Binding `require-config-owner`를 만든다. `cnpe-policy=enabled`인 네임스페이스에서 ConfigMap을 생성하거나 수정할 때 빈 값이 아닌 `owner` 레이블을 요구하고 위반 요청은 거부한다. `policy-lab`에는 이 네임스페이스 레이블이 있고 `exam`에는 없다.
 
 **확인 기준** `policy-lab`에서 레이블이 없는 요청은 거부하고 `owner=finance`가 있는 요청은 허용한다. `exam`에서는 이 정책이 적용되지 않는다.
 

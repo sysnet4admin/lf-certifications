@@ -2,13 +2,13 @@
 
 [한국어](exam-01.ko.md)
 
-> These are original, AI-assisted exercises based on the public exam scope. This practice exam is unofficial and follows the repository [LICENSE](../../../LICENSE).
+> These original, AI-assisted exercises were written for this unofficial practice exam using the public exam scope. This material follows the repository [LICENSE](../../../LICENSE).
 
 This Certified Cloud Native Platform Engineer (CNPE) practice exam has 15 hands-on tasks. Allow 120 minutes and award the listed points when each task meets its **verification criteria**.
 
 Assume the existing resources and namespaces named in each task are available. The working namespace is `exam` unless stated otherwise. Argo CD, Argo Rollouts, Argo Workflows, and Prometheus are installed.
 
-[Linux Foundation exam domains](https://training.linuxfoundation.org/certification/certified-cloud-native-platform-engineer-cnpe/) · [Official exam instructions](https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-cnpe)
+[Linux Foundation exam domains](https://training.linuxfoundation.org/certification/certified-cloud-native-platform-engineer-cnpe/), [Official exam instructions](https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-cnpe)
 
 | Domain | Official weight | Tasks | Points |
 |---|---:|---:|---:|
@@ -370,7 +370,7 @@ The platform team offers per-team documentation previews. Create Argo WorkflowTe
 
 <details><summary>Sample solution</summary>
 
-Argo substitutes parameters in the resource template’s `manifest` before interpreting it as a Kubernetes manifest. The unquoted replica value is interpreted as an integer. [Argo resource templates](https://argo-workflows.readthedocs.io/en/latest/walk-through/kubernetes-resources/) · [Workflow RBAC](https://argo-workflows.readthedocs.io/en/latest/workflow-rbac/)
+Argo substitutes parameters in the resource template’s `manifest` before interpreting it as a Kubernetes manifest. The unquoted replica value is interpreted as an integer. [Argo resource templates](https://argo-workflows.readthedocs.io/en/latest/walk-through/kubernetes-resources/), [Workflow RBAC](https://argo-workflows.readthedocs.io/en/latest/workflow-rbac/)
 
 ```bash
 kubectl apply -f - <<'YAML'
