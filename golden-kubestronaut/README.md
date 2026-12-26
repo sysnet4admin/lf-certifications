@@ -12,6 +12,14 @@
 
 ```
 golden-kubestronaut/
+├── cgoa/
+│   └── brilly-bohyun-exam/
+│       ├── exam-01.en.md
+│       ├── exam-01.ko.md
+│       ├── exam-02.en.md
+│       ├── exam-02.ko.md
+│       ├── exam-03.en.md
+│       └── exam-03.ko.md
 ├── cnpa/
 │   ├── cnpa-guide-ko.pdf
 │   └── brilly-bohyun-exam/
@@ -31,6 +39,17 @@ golden-kubestronaut/
         ├── exam-03.en.md
         └── exam-03.ko.md
 ```
+
+## CGOA 자료
+
+- CGOA 예제 시험 01 (60문항), [한국어](cgoa/brilly-bohyun-exam/exam-01.ko.md), [영어](cgoa/brilly-bohyun-exam/exam-01.en.md)
+- CGOA 예제 시험 02 (60문항), [한국어](cgoa/brilly-bohyun-exam/exam-02.ko.md), [영어](cgoa/brilly-bohyun-exam/exam-02.en.md)
+- CGOA 예제 시험 03 (60문항), [한국어](cgoa/brilly-bohyun-exam/exam-03.ko.md), [영어](cgoa/brilly-bohyun-exam/exam-03.en.md)
+
+### 예제 시험 검토
+
+- 문제 작성에 참여한 AI가 정답과 해설을 가리고 보기 순서를 섞은 영어 문제지로 180문항을 다시 풀었습니다. 세트마다 60문항 모두 기존 정답표와 일치했습니다.
+- 한영판의 정답과 해설을 OpenGitOps, Kubernetes, Argo CD, Flux 등 관련 공식 문서와 대조했습니다. 조건이 모호한 보기와 설명을 포함해 17문항을 다듬고 다시 풀었습니다. 정답은 바뀌지 않았습니다.
 
 ## CNPA 자료
 
@@ -64,6 +83,10 @@ Bohyun Choi ([@Brilly-Bohyun](https://github.com/Brilly-Bohyun)), who holds the 
 They accompany section 3 of the Inflearn course above.
 
 - Each certification has its own folder, with practice questions under `brilly-bohyun-exam/`.
+- CGOA practice exam 01 (60 questions), [English](cgoa/brilly-bohyun-exam/exam-01.en.md), [Korean](cgoa/brilly-bohyun-exam/exam-01.ko.md).
+- CGOA practice exam 02 (60 questions), [English](cgoa/brilly-bohyun-exam/exam-02.en.md), [Korean](cgoa/brilly-bohyun-exam/exam-02.ko.md).
+- CGOA practice exam 03 (60 questions), [English](cgoa/brilly-bohyun-exam/exam-03.en.md), [Korean](cgoa/brilly-bohyun-exam/exam-03.ko.md).
+- The AI that helped write the CGOA exams retook all 180 questions in English with answers and explanations hidden and options shuffled. All 60 answers in each set matched the key. A review of both language versions against official documentation led to revisions in 17 questions. All 17 were retested and the keys remained unchanged.
 - [CNPA exam guide slides (Korean PDF)](cnpa/cnpa-guide-ko.pdf).
 - CNPA practice exam 01 (85 questions), [English](cnpa/brilly-bohyun-exam/exam-01.en.md), [Korean](cnpa/brilly-bohyun-exam/exam-01.ko.md).
 - CNPA practice exam 02 (85 questions), [English](cnpa/brilly-bohyun-exam/exam-02.en.md), [Korean](cnpa/brilly-bohyun-exam/exam-02.ko.md).
