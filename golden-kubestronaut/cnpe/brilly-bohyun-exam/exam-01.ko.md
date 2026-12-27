@@ -163,7 +163,7 @@ kubectl -n argocd get appproject stage-delivery -o yaml
 
 ### 5. 수동 승인을 거치는 블루/그린 배포 (6점)
 
-Service `preview-active`와 `preview-candidate`가 이미 있고 둘 다 `app: preview`를 선택한다. 두 Service를 사용하는 Rollout `preview`를 만든다. `app: preview`, `nginx:1.28-alpine`, 복제본 2개로 첫 버전을 배포하고, 이후 Pod 템플릿에 `release: candidate` 어노테이션을 추가해 새 리비전을 만든다. 새 리비전을 승인 대기 상태로 둔다.
+Service `preview-active`와 `preview-candidate`가 이미 있고 둘 다 `app: preview`를 선택한다. 두 Service를 사용하는 Rollout `preview`를 만든다. `app: preview`, `nginx:1.28-alpine`, 복제본 2개로 첫 버전을 배포하고, 이후 Pod 템플릿에 `release: candidate` 애너테이션(annotation)을 추가해 새 리비전을 만든다. 새 리비전을 승인 대기 상태로 둔다.
 
 **확인 기준** active와 preview Service의 `rollouts-pod-template-hash` 셀렉터가 서로 다르고 Rollout에 일시 정지 사유가 있다.
 

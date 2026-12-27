@@ -164,7 +164,7 @@ kubectl get cm platform-settings
 
 ### 6. 검토 지점이 있는 카나리 배포 (7점)
 
-복제본 4개의 Rollout `recommendations`를 만들고 초기 버전을 정상 배포한다. `app: recommendations`와 `nginx:1.28-alpine`을 사용한다. 다음 리비전에 25% 카나리를 적용한 뒤 수동 승인까지 멈추게 하고, Pod 템플릿에 `release: candidate` 어노테이션을 추가해 새 배포를 시작한다. 외부 트래픽 라우터 없이 진행한다.
+복제본 4개의 Rollout `recommendations`를 만들고 초기 버전을 정상 배포한다. `app: recommendations`와 `nginx:1.28-alpine`을 사용한다. 다음 리비전에 25% 카나리를 적용한 뒤 수동 승인까지 멈추게 하고, Pod 템플릿에 `release: candidate` 애너테이션(annotation)을 추가해 새 배포를 시작한다. 외부 트래픽 라우터 없이 진행한다.
 
 **확인 기준** Rollout이 Paused 상태이고 카나리 ReplicaSet에는 준비된 복제본 1개가 있다.
 
