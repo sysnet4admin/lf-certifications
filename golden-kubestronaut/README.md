@@ -13,6 +13,7 @@
 ```
 golden-kubestronaut/
 ├── cgoa/
+│   ├── cgoa-guide-ko.pdf
 │   └── brilly-bohyun-exam/
 │       ├── exam-01.en.md
 │       ├── exam-01.ko.md
@@ -42,6 +43,7 @@ golden-kubestronaut/
 
 ## CGOA 자료
 
+- [CGOA 시험 안내 (슬라이드 PDF)](cgoa/cgoa-guide-ko.pdf)
 - CGOA 예제 시험 01 (60문항), [한국어](cgoa/brilly-bohyun-exam/exam-01.ko.md), [영어](cgoa/brilly-bohyun-exam/exam-01.en.md)
 - CGOA 예제 시험 02 (60문항), [한국어](cgoa/brilly-bohyun-exam/exam-02.ko.md), [영어](cgoa/brilly-bohyun-exam/exam-02.en.md)
 - CGOA 예제 시험 03 (60문항), [한국어](cgoa/brilly-bohyun-exam/exam-03.ko.md), [영어](cgoa/brilly-bohyun-exam/exam-03.en.md)
@@ -83,6 +85,7 @@ Bohyun Choi ([@Brilly-Bohyun](https://github.com/Brilly-Bohyun)), who holds the 
 They accompany section 3 of the Inflearn course above.
 
 - Each certification has its own folder, with practice questions under `brilly-bohyun-exam/`.
+- [CGOA exam guide slides (Korean PDF)](cgoa/cgoa-guide-ko.pdf).
 - CGOA practice exam 01 (60 questions), [English](cgoa/brilly-bohyun-exam/exam-01.en.md), [Korean](cgoa/brilly-bohyun-exam/exam-01.ko.md).
 - CGOA practice exam 02 (60 questions), [English](cgoa/brilly-bohyun-exam/exam-02.en.md), [Korean](cgoa/brilly-bohyun-exam/exam-02.ko.md).
 - CGOA practice exam 03 (60 questions), [English](cgoa/brilly-bohyun-exam/exam-03.en.md), [Korean](cgoa/brilly-bohyun-exam/exam-03.ko.md).
