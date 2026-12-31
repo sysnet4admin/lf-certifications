@@ -12,6 +12,14 @@
 
 ```
 golden-kubestronaut/
+├── capa/
+│   └── brilly-bohyun-exam/
+│       ├── exam-01.en.md
+│       ├── exam-01.ko.md
+│       ├── exam-02.en.md
+│       ├── exam-02.ko.md
+│       ├── exam-03.en.md
+│       └── exam-03.ko.md
 ├── cgoa/
 │   ├── cgoa-guide-ko.pdf
 │   └── brilly-bohyun-exam/
@@ -40,6 +48,17 @@ golden-kubestronaut/
         ├── exam-03.en.md
         └── exam-03.ko.md
 ```
+
+## CAPA 자료
+
+- CAPA 예제 시험 01 (60문항), [한국어](capa/brilly-bohyun-exam/exam-01.ko.md), [영어](capa/brilly-bohyun-exam/exam-01.en.md)
+- CAPA 예제 시험 02 (60문항), [한국어](capa/brilly-bohyun-exam/exam-02.ko.md), [영어](capa/brilly-bohyun-exam/exam-02.en.md)
+- CAPA 예제 시험 03 (60문항), [한국어](capa/brilly-bohyun-exam/exam-03.ko.md), [영어](capa/brilly-bohyun-exam/exam-03.en.md)
+
+### 예제 시험 검토
+
+- 문제 작성에 참여한 AI가 정답과 해설을 가리고 보기 순서를 섞은 영어 문제지로 180문항을 다시 풀었습니다. 세트마다 60문항 모두 정답표와 일치했습니다.
+- 180문항의 정답과 해설을 Argo와 Kubernetes 등의 공식 문서와 대조했습니다. 한영판의 조건과 보기 순서를 확인하고 118문항에서 질문, 보기 또는 해설을 다듬었습니다. 정답은 바뀌지 않았습니다.
 
 ## CGOA 자료
 
@@ -85,6 +104,10 @@ Bohyun Choi ([@Brilly-Bohyun](https://github.com/Brilly-Bohyun)), who holds the 
 They accompany section 3 of the Inflearn course above.
 
 - Each certification has its own folder, with practice questions under `brilly-bohyun-exam/`.
+- CAPA practice exam 01 (60 questions), [English](capa/brilly-bohyun-exam/exam-01.en.md), [Korean](capa/brilly-bohyun-exam/exam-01.ko.md).
+- CAPA practice exam 02 (60 questions), [English](capa/brilly-bohyun-exam/exam-02.en.md), [Korean](capa/brilly-bohyun-exam/exam-02.ko.md).
+- CAPA practice exam 03 (60 questions), [English](capa/brilly-bohyun-exam/exam-03.en.md), [Korean](capa/brilly-bohyun-exam/exam-03.ko.md).
+- The AI that helped write the CAPA exams retook all 180 questions in English with answers and explanations hidden and options shuffled. All 60 answers in each set matched the key. A review of the answers and explanations against official Argo and Kubernetes documentation, along with a comparison of the Korean and English versions, led to revisions in 118 questions. The answer keys remained unchanged.
 - [CGOA exam guide slides (Korean PDF)](cgoa/cgoa-guide-ko.pdf).
 - CGOA practice exam 01 (60 questions), [English](cgoa/brilly-bohyun-exam/exam-01.en.md), [Korean](cgoa/brilly-bohyun-exam/exam-01.ko.md).
 - CGOA practice exam 02 (60 questions), [English](cgoa/brilly-bohyun-exam/exam-02.en.md), [Korean](cgoa/brilly-bohyun-exam/exam-02.ko.md).
